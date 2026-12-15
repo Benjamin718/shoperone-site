@@ -6,6 +6,10 @@
 <title>Support · Shoperone</title>
 <meta name="description" content="Shoperone: never shop alone. Snap your options, your crew votes in seconds.">
 <link rel="icon" href="../icon.png">
+<meta property="og:title" content="Shoperone · Never shop alone">
+<meta property="og:description" content="Snap it. Ask your crew. Pick the one.">
+<meta property="og:image" content="https://benjamin718.github.io/shoperone-site/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --pink:#ff3d7f; --coral:#ff8a5c; --ink:#1b1530; --soft:#f6f2fb; --muted:#7a7290; }
   * { box-sizing: border-box; }
@@ -30,6 +34,21 @@
   .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:30px; }
   .steps .card { text-align:center; }
   .steps .e { font-size:34px; }
+  .top { display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center; background:linear-gradient(150deg,var(--pink),#ff5f74 45%,var(--coral)); border-radius:32px; padding:48px 44px 0; overflow:hidden; color:#fff; margin-top:8px; }
+  .top h1 { font-size:clamp(44px,7vw,68px); line-height:1; margin:0 0 16px; letter-spacing:-.035em; }
+  .top p { font-size:19px; margin:0 0 22px; }
+  .top .copy { padding-bottom:48px; }
+  .top .phone { width:100%; max-width:290px; margin:0 auto; border:8px solid #120d20; border-bottom:0; border-radius:42px 42px 0 0; overflow:hidden; background:#120d20; height:430px; box-shadow:0 24px 60px rgba(27,21,48,.35); }
+  .top .phone img { width:100%; height:auto; display:block; margin-top:-22px; }
+  .cta { display:inline-block; background:#fff; color:#c41858; font-weight:800; padding:13px 22px; border-radius:999px; text-decoration:none; }
+  h2.big { font-size:30px; letter-spacing:-.025em; line-height:1.15; margin:52px 0 16px; }
+  .shots { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 24px; margin:0 -20px; }
+  .shots img { width:230px; flex:none; height:auto; border-radius:24px; scroll-snap-align:center; box-shadow:0 8px 24px rgba(27,21,48,.14); }
+  .brands { background:linear-gradient(150deg,var(--ink),#3a1d4d 60%,#7a2458); color:#fff; border-radius:32px; padding:38px 40px; margin-top:44px; }
+  .brands h2 { font-size:30px; letter-spacing:-.025em; line-height:1.15; margin:0 0 10px; }
+  .brands p { margin:0 0 10px; font-size:17px; max-width:60ch; }
+  .brands a { color:#ffb3cc; font-weight:700; }
+  @media (max-width:680px) { .cta { font-size:15px; padding:13px 18px; } .top { grid-template-columns:1fr; gap:28px; padding:36px 26px 0; text-align:center; } .top .copy { padding-bottom:0; } .top .phone { height:370px; max-width:260px; } .brands { padding:30px 26px; } }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:20px; }
   a { color:var(--pink); }
 </style>
