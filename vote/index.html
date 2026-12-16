@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' https://byjckmdihdurjmpkilwm.supabase.co; connect-src https://byjckmdihdurjmpkilwm.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Help a friend pick · Shoperone</title>
+<meta name="description" content="Tap your favorite. No app needed.">
+<link rel="icon" href="../icon.png">
+<meta property="og:title" content="Help a friend pick 🛍️💖">
+<meta property="og:description" content="Tap your favorite. No app needed.">
+<meta property="og:image" content="https://benjamin718.github.io/shoperone-site/icon.png">
+<meta name="twitter:card" content="summary">
+<style>
+  :root { --pink:#ff3d7f; --ink:#1b1530; --soft:#f6f2fb; --muted:#625a78; --grad:linear-gradient(90deg,#d81f62,#d9480f); }
+  * { box-sizing:border-box; margin:0; }
+  [hidden] { display:none !important; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--soft); color:var(--ink); line-height:1.45; }
+  main { max-width:460px; min-height:100vh; min-height:100svh; margin:0 auto; padding:16px 16px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:18px; letter-spacing:-.02em; }
+  .brand img { width:30px; height:30px; border-radius:8px; }
+  .from { color:var(--muted); margin-top:18px; font-size:16px; }
+  h1 { font-size:26px; line-height:1.15; letter-spacing:-.02em; margin:2px 0 14px; text-wrap:balance; overflow-wrap:anywhere; }
+  h1:focus { outline:0; }
+  .pics { display:grid; gap:10px; grid-template-columns:1fr 1fr; }
+  .pics.n3 > :first-child { grid-column:1 / -1; }
+  .pic { position:relative; border:0; padding:0; border-radius:20px; overflow:hidden; background:#2a1838; height:min(46svh,380px); font:inherit; cursor:pointer; }
+  .n3 .pic, .n4 .pic { height:min(29svh,240px); }
+  .pic img, .solo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .pic span { position:absolute; left:8px; right:8px; bottom:8px; background:rgba(27,21,48,.86); color:#fff; border-radius:12px; padding:9px 8px; font-weight:700; font-size:15px; overflow-wrap:anywhere; }
+  .pic[aria-pressed="true"] { box-shadow:0 0 0 3px var(--soft), 0 0 0 7px var(--pink); }
+  .pic[aria-pressed="true"] span { background:#c41858; }
+  .solo { border-radius:20px; overflow:hidden; background:#2a1838; height:min(46svh,400px); margin-bottom:10px; }
+  .choice { border:2px solid #d9d0e8; background:#fff; color:var(--ink); border-radius:16px; padding:15px 8px; font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  .choice[aria-pressed="true"] { background:#c41858; border-color:#c41858; color:#fff; }
+  label { display:block; font-weight:700; margin:18px 0 6px; }
+  input { width:100%; font:inherit; font-size:17px; padding:14px; border:1.5px solid #b9aecd; border-radius:14px; background:#fff; color:var(--ink); }
+  .go { display:block; width:100%; border:0; border-radius:18px; padding:16px; margin-top:12px; font:inherit; font-size:17px; font-weight:800; color:#fff; background:var(--grad); cursor:pointer; text-align:center; text-decoration:none; }
+  .go:disabled { opacity:.6; cursor:default; }
+  .tip { color:var(--muted); font-size:14px; margin-top:10px; }
+  .oops { color:#a3123f; font-weight:600; font-size:15px; margin-top:10px; min-height:1.4em; }
+  .row { background:#fff; border-radius:16px; padding:13px 14px; margin-bottom:10px; }
+  .row div { display:flex; justify-content:space-between; gap:12px; font-weight:700; overflow-wrap:anywhere; }
+  .bar { height:12px; border-radius:9px; background:#efe6f2; margin-top:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:9px; background:#b7a9cc; }
+  .mine .bar i { background:linear-gradient(90deg,var(--pink),#ff8a5c); }
+  .card { background:#fff; border-radius:20px; padding:18px; margin-top:14px; text-align:center; }
+  .card b { font-size:18px; } .card p { color:var(--muted); margin-top:4px; }
+  .foot { margin-top:auto; padding-top:26px; text-align:center; font-size:14px; color:var(--muted); }
+  .foot button, .foot a { background:none; border:0; font:inherit; color:var(--muted); text-decoration:underline; cursor:pointer; padding:10px 8px; }
+  .big { font-size:54px; text-align:center; margin-top:16vh; } .mid { text-align:center; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="../icon.png" alt="">Shoperone</div>
+
+  <section id="wait"><p class="big">🛍️</p><p class="mid" role="status">Opening…</p></section>
+
+  <section id="ask" hidden>
+    <p class="from" id="from"></p>
+    <h1 id="question"></h1>
+    <div class="solo" id="solo" hidden><img id="soloPic" alt=""></div>
+    <div class="pics" id="pics"></div>
+    <label for="name">Your first name</label>
+    <input id="name" maxlength="20" autocomplete="given-name" autocapitalize="words" enterkeyhint="done">
+    <p class="oops" id="oops" role="alert"></p>
+    <button class="go" id="send">Send my vote 💖</button>
+    <p class="tip">Only <span id="who"></span> sees your name. Voting is for ages 13 and up.</p>
+  </section>
+
+  <section id="done" hidden>
+    <p class="from">Your vote is in 💖</p>
+    <h1 id="doneTitle" tabindex="-1"></h1>
+    <div id="results"></div>
+    <div class="card"><b>Never shop alone 🛍️</b><p>Shoperone gets you honest votes from your crew, right in the fitting room.</p><a class="go" href="../">Coming January 2027 ✨</a></div>
+  </section>
+
+  <section id="closed" hidden>
+    <p class="big" id="closedIcon">💫</p>
+    <h1 class="mid" id="closedTitle" tabindex="-1"></h1>
+    <p class="mid tip" id="closedText"></p>
+    <a class="go" href="../">Meet Shoperone</a>
+  </section>
+
+  <div class="foot"><span id="reportBox" hidden><button id="report">🚩 Report this</button></span><a href="../privacy/">Privacy</a></div>
+</main>
+<script src="vote.js"></script>
+</body>
+</html>
